@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Geomatics Engineering | Term Project</title><style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #17283d; line-height: 1.6; }
+.wrap { width: min(94%, 960px); margin: auto; }
+header { background: #142b49; color: white; padding: 32px 0 18px; }
+.eyebrow { font-size: .78rem; letter-spacing: .1em; color: #b9d6f2; }
+h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; }
+nav a { color: white; text-decoration: none; } nav a:hover { text-decoration: underline; }
+section { background: white; border: 1px solid #dbe4ee; border-radius: 12px; padding: clamp(16px, 4vw, 30px); margin: 22px 0; }
+h2 { margin-top: 0; color: #183e66; } h3 { margin-top: 24px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px; margin: 16px 0; }
+label { display: grid; gap: 6px; font-size: .9rem; font-weight: bold; }
+input, select { width: 100%; min-width: 0; border: 1px solid #a9b9cb; border-radius: 6px; padding: 10px; font: inherit; background: white; }
+.matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 280px; }
+button { background: #245e96; color: white; border: 0; border-radius: 6px; padding: 11px 18px; font: inherit; cursor: pointer; }
+button:disabled { background: #65778a; cursor: not-allowed; }
+output, .notice { display: block; background: #eaf1f8; border-radius: 6px; padding: 12px; margin-top: 16px; }
+footer { text-align: center; padding: 24px; background: #142b49; color: white; }
+
+output { white-space: pre-wrap; overflow-wrap: anywhere; }
+.matrix input { min-width: 0; width: 100%; }
+
+
+body { background:#101318; color:#e5edf8; color-scheme:dark; }
+header, footer { background:#080c13; color:#e5edf8; }
+header { border-bottom:2px solid #3989ed; }
+section { background:#171d27; border-color:#303d50; border-radius:8px; }
+h2 { color:#78b6ff; } h3 { color:#dceaff; }
+nav a { color:#a9ceff; }
+input, select { background:#0d131d; color:#f0f5ff; border-color:#52647d; }
+button { background:#2164bc; color:white; } button:hover { background:#2878d5; }
+output, .notice { background:#101c30; color:#e1edff; }
+.formula { margin:20px 0 0; padding:14px 16px; border-left:3px solid #3989ed; background:#111a29; overflow-wrap:anywhere; }
+.formula h3 { margin:0 0 8px; font-size:1rem; color:#91c3ff; }
+.formula p { margin:6px 0; }
+.matrix { max-width:100%; } .matrix input { padding:6px 3px; }
+:focus-visible { outline:2px solid #78b6ff; outline-offset:2px; }
+</style></head>
+<body>
+<header><div class="wrap"><p class="eyebrow">ISTANBUL TECHNICAL UNIVERSITY · GEO 101E</p><h1>Geomatics Engineering</h1><p>Personal website &amp; calculation tools</p><nav><a href="#home">Home</a><a href="#matrix">Matrix</a><a href="#fundamental">Coordinates</a><a href="#trigonometry">Trigonometry</a><a href="#about">About</a></nav></div></header>
+<main class="wrap" id="home"><section class="intro"><h2>Geomatics Calculation Tools</h2><p>Explore basic mathematical and surveying applications.</p><p class="notice">Choose a calculation tool below and enter your values.</p></section>
+<section id="matrix"><h2>01 · Matrix Calculation</h2><p>Multiply two compatible matrices with dimensions up to 5 × 5.</p><div class="fields">
+<label for="ar">Matrix A rows<select id="ar"><option >1</option><option selected>2</option><option >3</option><option >4</option><option >5</option></select></label><label for="ac">Matrix A columns<select id="ac"><option >1</option><option selected>2</option><option >3</option><option >4</option><option >5</option></select></label><label for="br">Matrix B rows<select id="br"><option >1</option><option selected>2</option><option >3</option><option >4</option><option >5</option></select></label><label for="bc">Matrix B columns<select id="bc"><option >1</option><option selected>2</option><option >3</option><option >4</option><option >5</option></select></label></div><button>Create matrices</button><div class="fields"><div><h3>Matrix A</h3><div class="matrix"><input type="number" step="any" aria-label="Matrix A row 1 column 1" id="A11" placeholder="0"><input type="number" step="any" aria-label="Matrix A row 1 column 2" id="A12" placeholder="0"><input type="number" step="any" aria-label="Matrix A row 2 column 1" id="A21" placeholder="0"><input type="number" step="any" aria-label="Matrix A row 2 column 2" id="A22" placeholder="0"></div></div><div><h3>Matrix B</h3><div class="matrix"><input type="number" step="any" aria-label="Matrix B row 1 column 1" id="B11" placeholder="0"><input type="number" step="any" aria-label="Matrix B row 1 column 2" id="B12" placeholder="0"><input type="number" step="any" aria-label="Matrix B row 2 column 1" id="B21" placeholder="0"><input type="number" step="any" aria-label="Matrix B row 2 column 2" id="B22" placeholder="0"></div></div></div><button>Multiply</button><output>Result will appear here.</output><div class="formula"><h3>Formula and method</h3><p>C<sub>ij</sub> = Σ<sub>k=1</sub><sup>n</sup> A<sub>ik</sub>B<sub>kj</sub></p><p>Multiply each element of row i in A by the corresponding element of column j in B, then add the products. The number n of columns in A must equal the number of rows in B. The result has the rows of A and the columns of B.</p></div></section><section id="fundamental"><h2>02 · Fundamental Calculations</h2><h3>Calculate coordinates of point B</h3><p>ΔX = S cos(t), ΔY = S sin(t). Azimuth is measured in grad.</p><div class="fields"><label for="xa">X of point A (m)<input id="xa" type="number" step="any"></label><label for="ya">Y of point A (m)<input id="ya" type="number" step="any"></label><label for="s">Horizontal distance (m)<input id="s" type="number" step="any"></label><label for="t">Azimuth (grad)<input id="t" type="number" step="any"></label></div><button>Calculate coordinates</button><output>Result will appear here.</output><div class="formula"><h3>Formula and method</h3><p>t<sub>rad</sub> = t<sub>grad</sub> × π / 200</p><p>X<sub>B</sub> = X<sub>A</sub> + S<sub>AB</sub> cos(t<sub>rad</sub>)</p><p>Y<sub>B</sub> = Y<sub>A</sub> + S<sub>AB</sub> sin(t<sub>rad</sub>)</p><p>S is horizontal distance in metres; t is azimuth measured clockwise from the positive X (north) axis. X and Y are northing and easting coordinates.</p></div><h3>Calculate azimuth and distance</h3><div class="fields"><label for="xa2">X of point A (m)<input id="xa2" type="number" step="any"></label><label for="ya2">Y of point A (m)<input id="ya2" type="number" step="any"></label><label for="xb2">X of point B (m)<input id="xb2" type="number" step="any"></label><label for="yb2">Y of point B (m)<input id="yb2" type="number" step="any"></label></div><button>Calculate azimuth and distance</button><output>Result will appear here.</output><div class="formula"><h3>Formula and method</h3><p>ΔX = X<sub>B</sub> − X<sub>A</sub>; ΔY = Y<sub>B</sub> − Y<sub>A</sub></p><p>S<sub>AB</sub> = √(ΔX² + ΔY²)</p><p>t<sub>AB</sub> = atan2(ΔY, ΔX) × 200 / π</p><p>Normalize the azimuth to the interval [0, 400) grad. The atan2 function selects the correct quadrant. Identical points have zero distance and undefined azimuth.</p></div></section><section id="trigonometry"><h2>03 · Trigonometric Calculations</h2><p>Enter four angles in degrees. Convert to grad and calculate sine, cosine and tangent in both units.</p><div class="fields"><label for="angle1">Angle 1 (°)<input id="angle1" type="number" step="any"></label><label for="angle2">Angle 2 (°)<input id="angle2" type="number" step="any"></label><label for="angle3">Angle 3 (°)<input id="angle3" type="number" step="any"></label><label for="angle4">Angle 4 (°)<input id="angle4" type="number" step="any"></label></div><button>Calculate angles</button><output>Results will appear here.</output><div class="formula"><h3>Formula and method</h3><p>g = d × 10 / 9; r = d × π / 180 = g × π / 200</p><p>sin(r), cos(r), tan(r) = sin(r) / cos(r)</p><p>d is the angle in degrees, g is the angle in grad, and r is the angle in radians. Convert both units to radians before evaluating the trigonometric functions. Both units describe the same angle, so their results agree. Tangent is undefined when cosine is zero.</p></div></section><section id="about"><h2>About Me</h2><p>My name is Ege Daldı, and I am a Geomatics Engineering student at Istanbul Technical University.</p><p>This website was developed as part of my GEO 101E term project. Its purpose is to provide practical tools for fundamental geomatics and mathematical calculations.</p></section></main><footer>GEO 101E · Introduction to Information Technologies</footer><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => Number.isFinite(n) ? Number(n.toFixed(8)).toString() : 'Undefined';
+function read(id) { const e=$(id); if(e.value.trim()==='' || !Number.isFinite(Number(e.value))) throw Error('Please enter all required numeric values.'); return Number(e.value); }
+function bind(button,out,fn){button.addEventListener('click',()=>{try{out.textContent=fn();}catch(e){out.textContent=e.message;}});}
+const m=$('matrix'), mb=m.querySelectorAll('button'), grids=m.querySelectorAll('.matrix'), mo=m.querySelector('output');
+function dimensions(){return ['ar','ac','br','bc'].map(read);}
+function create(){const [ar,ac,br,bc]=dimensions(); [[ar,ac,'A'],[br,bc,'B']].forEach(([r,c,name],k)=>{const g=grids[k];g.replaceChildren();g.style.gridTemplateColumns=`repeat(${c}, minmax(0,1fr))`;for(let i=1;i<=r;i++)for(let j=1;j<=c;j++){const e=document.createElement('input');e.type='number';e.step='any';e.id=`${name}${i}${j}`;e.placeholder='0';e.setAttribute('aria-label',`${name} row ${i} column ${j}`);g.append(e);}});mo.textContent='Enter matrix values.';}
+mb[0].addEventListener('click',create); ['ar','ac','br','bc'].forEach(id=>$(id).addEventListener('change',create));create();
+bind(mb[1],mo,()=>{const [ar,ac,br,bc]=dimensions();if(ac!==br)throw Error('Matrix A columns must equal Matrix B rows.');return Array.from({length:ar},(_,i)=>Array.from({length:bc},(_,j)=>fmt(Array.from({length:ac},(_,k)=>read(`A${i+1}${k+1}`)*read(`B${k+1}${j+1}`)).reduce((a,b)=>a+b,0))).join('   |   ')).join('\n');});
+const f=$('fundamental'), fb=f.querySelectorAll('button'), fo=f.querySelectorAll('output');
+bind(fb[0],fo[0],()=>{const [x,y,s,t]=['xa','ya','s','t'].map(read);if(s<0)throw Error('Distance must be non-negative.');const r=t*Math.PI/200;return `X_B = ${fmt(x+s*Math.cos(r))} m\nY_B = ${fmt(y+s*Math.sin(r))} m`;});
+bind(fb[1],fo[1],()=>{const [x,y,X,Y]=['xa2','ya2','xb2','yb2'].map(read);const dx=X-x,dy=Y-y;const s=Math.hypot(dx,dy);return `Distance = ${fmt(s)} m\nAzimuth = ${s===0?'Undefined (identical points)':fmt((Math.atan2(dy,dx)*200/Math.PI+400)%400)+' grad'}`;});
+const tr=$('trigonometry');
+bind(tr.querySelector('button'),tr.querySelector('output'),()=>Array.from({length:4},(_,i)=>{const d=read('angle'+(i+1)),g=d*10/9;const values=r=>`sin = ${fmt(Math.sin(r))}, cos = ${fmt(Math.cos(r))}, tan = ${Math.abs(Math.cos(r))<1e-12?'Undefined':fmt(Math.tan(r))}`;return `Angle ${i+1}: ${fmt(d)}° = ${fmt(g)} grad\nDegrees: ${values(d*Math.PI/180)}\nGrad: ${values(g*Math.PI/200)}`;}).join('\n\n'));
+
+</script></body></html>
